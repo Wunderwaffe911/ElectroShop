@@ -1,0 +1,37 @@
+﻿@{
+    ViewData["Title"] = "Админ-панель";
+}
+
+<h1 class="h3 fw-bold mb-4">Панель администратора</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="card p-3 bg-white">
+            <div class="text-muted small">Товаров</div>
+            <div class="fs-3 fw-bold">@ViewBag.ProductsCount</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card p-3 bg-white">
+            <div class="text-muted small">Заказов</div>
+            <div class="fs-3 fw-bold">@ViewBag.OrdersCount</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card p-3 bg-white">
+            <div class="text-muted small">Пользователей</div>
+            <div class="fs-3 fw-bold">@ViewBag.UsersCount</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card p-3 bg-white">
+            <div class="text-muted small">Выручка</div>
+            <div class="fs-3 fw-bold">@(((decimal)ViewBag.Revenue).ToString("N0")) ₽</div>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex flex-wrap gap-2">
+    <a asp-action="Products" class="btn btn-primary">Управление товарами</a>
+    <a asp-action="Orders" class="btn btn-outline-primary">Управление заказами</a>
+</div>

@@ -1,0 +1,69 @@
+﻿@model List<ElectroShop.Models.CartItem>
+@{
+    ViewData["Title"] = "Корзина";
+    var total = Model.Sum(c => c.Total);
+}
+
+<h1 class="h3 fw-bold mb-4">Корзина</h1>
+
+@if (!Model.Any())
+{
+    <div class="card p-5 text-center bg-white">
+        <p class="text-muted mb-3">Ваша корзина пока пуста.</p>
+        <div>
+            <a asp-controller="Catalog" asp-action="Index" class="btn btn-primary">Перейти в каталог</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="table-responsive card bg-white mb-4">
+        <table class="table align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Товар</th>
+                    <th>Цена</th>
+                    <th style="width: 150px;">Количество</th>
+                    <th>Сумма</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="@item.ImageUrl" style="width: 60px; height: 45px; object-fit: cover;" class="rounded" alt="@item.ProductName" />
+                                <span class="fw-medium">@item.ProductName</span>
+                            </div>
+                        </td>
+                        <td>@item.Price.ToString("N0") ₽</td>
+                        <td>
+                            <form asp-action="UpdateQuantity" method="post" class="d-flex gap-1">
+                                <input type="hidden" name="productId" value="@item.ProductId" />
+                                <input type="number" name="quantity" value="@item.Quantity" min="1" class="form-control form-control-sm" />
+                                <button type="submit" class="btn btn-outline-secondary btn-sm">ОК</button>
+                            </form>
+                        </td>
+                        <td class="fw-semibold">@item.Total.ToString("N0") ₽</td>
+                        <td class="text-end">
+                            <form asp-action="Remove" method="post">
+                                <input type="hidden" name="productId" value="@item.ProductId" />
+                                <button type="submit" class="btn btn-outline-danger btn-sm">Удалить</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 card p-4 bg-white">
+        <div class="fs-4 fw-bold">Итого: @total.ToString("N0") ₽</div>
+        <div class="d-flex gap-2">
+            <a asp-controller="Catalog" asp-action="Index" class="btn btn-outline-secondary">Продолжить покупки</a>
+            <a asp-controller="Order" asp-action="Checkout" class="btn btn-success px-4">Оформить заказ</a>
+        </div>
+    </div>
+}

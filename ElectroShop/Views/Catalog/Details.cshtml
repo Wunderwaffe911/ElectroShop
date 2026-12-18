@@ -1,0 +1,32 @@
+﻿@model ElectroShop.Models.Product
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<a asp-action="Index" class="btn btn-link px-0 mb-3">&larr; Назад в каталог</a>
+
+<div class="card p-4 bg-white">
+    <div class="row g-4 align-items-center">
+        <div class="col-12 col-md-5">
+            <img src="@Model.ImageUrl" class="img-fluid rounded w-100" alt="@Model.Name" />
+        </div>
+        <div class="col-12 col-md-7">
+            <span class="badge bg-light text-secondary border mb-2">@Model.Category?.Name</span>
+            <h1 class="h2 fw-bold">@Model.Name</h1>
+            <p class="text-muted mt-3">@Model.Description</p>
+            <p class="fs-3 fw-bold mt-4">@Model.Price.ToString("N0") ₽</p>
+            <p class="@(Model.StockQuantity > 0 ? "text-success" : "text-danger") fw-medium">
+                @(Model.StockQuantity > 0 ? $"В наличии на складе: {Model.StockQuantity} шт." : "Товар временно отсутствует")
+            </p>
+
+            @if (Model.StockQuantity > 0)
+            {
+                <form asp-controller="Cart" asp-action="Add" method="post" class="d-flex gap-2 mt-3" style="max-width: 280px;">
+                    <input type="hidden" name="productId" value="@Model.Id" />
+                    <input type="number" name="quantity" value="1" min="1" max="@Model.StockQuantity" class="form-control" />
+                    <button type="submit" class="btn btn-primary px-4">В корзину</button>
+                </form>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,38 @@
+﻿@model IEnumerable<ElectroShop.Models.Order>
+@{
+    ViewData["Title"] = "Мои заказы";
+}
+
+<h1 class="h3 fw-bold mb-4">Мои заказы</h1>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">У вас пока нет оформленных заказов.</div>
+}
+else
+{
+    <div class="d-flex flex-column gap-3">
+        @foreach (var order in Model)
+        {
+            <div class="card p-3 bg-white">
+                <div class="d-flex flex-column flex-md-row justify-content-between border-bottom pb-2 mb-2 gap-2">
+                    <div>
+                        <strong>Заказ №@order.Id</strong>
+                        <span class="text-muted small ms-2">@order.CreatedAt.ToString("dd.MM.yyyy HH:mm")</span>
+                    </div>
+                    <div>
+                        <span class="badge bg-primary">@order.Status</span>
+                    </div>
+                </div>
+                <p class="small text-muted mb-2">Адрес доставки: @order.ShippingAddress</p>
+                <ul class="small mb-2">
+                    @foreach (var item in order.Items)
+                    {
+                        <li>@item.Product?.Name — @item.Quantity шт. × @item.UnitPrice.ToString("N0") ₽</li>
+                    }
+                </ul>
+                <div class="fw-bold text-end">Итого: @order.TotalAmount.ToString("N0") ₽</div>
+            </div>
+        }
+    </div>
+}

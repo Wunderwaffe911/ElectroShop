@@ -1,0 +1,40 @@
+﻿@{
+    ViewData["Title"] = "Оформление заказа";
+    var cart = ViewBag.Cart as List<ElectroShop.Models.CartItem> ?? new();
+    decimal total = ViewBag.Total;
+}
+
+<h1 class="h3 fw-bold mb-4">Оформление заказа</h1>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+<div class="row g-4">
+    <div class="col-12 col-lg-7">
+        <div class="card p-4 bg-white">
+            <form method="post" asp-action="Checkout">
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Адрес доставки</label>
+                    <input type="text" name="shippingAddress" class="form-control" placeholder="г. Москва, ул. Примерная, д. 10, кв. 5" required />
+                </div>
+                <button type="submit" class="btn btn-success btn-lg w-100">Подтвердить заказ на @total.ToString("N0") ₽</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-12 col-lg-5">
+        <div class="card p-4 bg-white">
+            <h2 class="h5 fw-bold mb-3">Состав заказа</h2>
+            <ul class="list-group list-group-flush">
+                @foreach (var item in cart)
+                {
+                    <li class="list-group-item d-flex justify-content-between px-0">
+                        <span>@item.ProductName × @item.Quantity</span>
+                        <strong>@item.Total.ToString("N0") ₽</strong>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</div>
